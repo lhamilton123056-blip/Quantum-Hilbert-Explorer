@@ -3,7 +3,7 @@
 #include <string>
 
 class Menus{
-    public:
+    private:
         std::string menu_inicio[9][60];
         std::string menu_procesos[19][94];
         std::string editar_usuariou[13][60];
@@ -17,8 +17,20 @@ class Menus{
         
         //Menu esfera de Bloch
         std::string menu_esfera_bloch[16][60];
-};
 
+    public:
+        //FUNCIONES DE MENUS
+        void menu_inicioo();
+        void menu_procesoss(int id);
+        void menu_adminn();
+        void menu_esfera_blochh();
+        void menu_editar_us();  
+
+        void menu_circuitos_cuanticoss();
+        void mostrar_menu_q_1(); //com_1qu
+        void mostrar_menu_q_2(); //com_2qu
+        void mostrar_menu_q_3(); //com_3qu
+};
 //  MENU INICIO
 std::string menu_inicio[9][60] = {
     {"+----------------------------------------------------------+"},
