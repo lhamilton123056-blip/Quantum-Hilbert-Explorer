@@ -19,13 +19,20 @@
 
 using namespace std;
 string pedirContrasenia();
-
-
+void conectarServidor();
 
 int main(){
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
+    conectarServidor();
 
+
+    system("cls");
+    return 0;
+}
+
+//Funcion que se conecta con la bd
+void conectarServidor(){
     try{
         cout << "1.- Iniciando..." << endl;
         string cont = pedirContrasenia();
@@ -42,18 +49,54 @@ int main(){
 
         unique_ptr<sql::Statement> stmt(con->createStatement());
 
+        //CREATE DB
+        unique_ptr<sql::ResultSet> resultado(stmt->executeQuery(
+            "SELECT SCHEMA_NAME "
+            "FROM information_schema.SCHEMATA "
+            "WHERE SCHEMA_NAME = 'QUANTUM_EXPLORER'"
+
+        ));
+
+        bool existia = resultado->next();
+        resultado.reset();
+
+        //Crear bd si no existe
+        stmt ->execute(
+            "CREATE DATABASE IF NOT EXISTS QUANTUM_EXPLORER"
+        );
+
+        if(existia){
+            cout << "5.- La base de datos si existia." << endl;
+        }else{
+            cout << "5.- Base de satos creada correctamente" << endl;
+        }
+
+        //seleccionar la bd
+        stmt->execute("USE QUANTUM_EXPLORER");
+
+        cout << endl << "Presione la tecla espacio para continuar";
+        cin.get();
+        menu_inicioo();
+
+
+
     }catch(const sql::SQLException& e){
         cerr << "ERROR SQL: " << e.what() << endl;
+        cout << endl << "Presione la tecla espacio para continuar";
+        cin.get();
+        return;
     }
     catch(const exception& e){
         cerr << "ERROR: " << e.what() << endl;
+        cout << endl << "Presione la tecla espacio para continuar";
+        cin.get();
+        return;
     }
-    cin.get();
 
-    system("cls");
-    menu_inicioo();
-    return 0;
+
 }
+
+
 
 //Hacer que la contraseña se vea con asteriscos
 string pedirContrasenia(){
