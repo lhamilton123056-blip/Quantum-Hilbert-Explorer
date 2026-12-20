@@ -19,21 +19,25 @@
 
 using namespace std;
 string pedirContrasenia();
-void conectarServidor();
+bool conectarServidor();
 void crearTablas(unique_ptr<sql::Statement> &stmt);
 
 int main(){
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
-    conectarServidor();
-
+    bool conect = conectarServidor();
+    if(conect){
+        menu_inicioo();
+    }else{
+        cout << endl << "Error con algo :/";
+    }
 
     system("cls");
     return 0;
 }
 
 //Funcion que se conecta con la bd
-void conectarServidor(){
+bool conectarServidor(){
     try{
         cout << "1.- Iniciando..." << endl;
         string cont = pedirContrasenia();
@@ -81,21 +85,22 @@ void conectarServidor(){
         //     cout << "6.- Error en la creacion de tablas" << endl;
         // }
 
-        cout << endl << "Presione la tecla espacio para continuar";
+        cout << endl << "Presione la tecla enter para continuar";
         cin.get();
-        menu_inicioo();
+
+        return true;
 
     }catch(const sql::SQLException& e){
         cerr << "ERROR SQL: " << e.what() << endl;
         cout << endl << "Presione la tecla espacio para continuar";
         cin.get();
-        return;
+        return false;
     }
     catch(const exception& e){
         cerr << "ERROR: " << e.what() << endl;
         cout << endl << "Presione la tecla espacio para continuar";
         cin.get();
-        return;
+        return false;
     }
 
 
