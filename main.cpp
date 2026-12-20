@@ -165,6 +165,38 @@ void crearTablas(unique_ptr<sql::Statement> &stmt){
     }
 
 
+
+
+    //Crear tabla historial_operaciones si no existe
+    unique_ptr<sql::ResultSet> resultado2(stmt->executeQuery(
+        "SELECT TABLE_NAME "
+        "FROM information_schema.TABLES "
+        "WHERE TABLE_SCHEMA = 'QUANTUM_EXPLORER'"
+        "AND TABLE_NAME = 'circuits'"
+    ));
+
+    bool existia2 = resultado2->next();
+    resultado2.reset();
+
+    //Crear bd si no existe
+    stmt ->execute(
+        "CREATE TABLE IF NOT EXISTS circuits( "
+        "id_circuit INT PRIMARY KEY AUTO_INCREMENT NOT NULL, "
+        "id_user INT NOT NULL, "
+        "num_qubits INT NOT NULL, "
+        "compuertas VARCHAR(50) NOT NULL, "
+        "cantidad_veces INT NOT NULL,"
+        "medicion VARCHAR(50) NOT NULL)"
+    );
+
+    if(existia2){
+        cout << "-- Tabla circuits si existia" << endl;
+    }else{
+        cout << "-- Tabla circuits creada correctamente" << endl;
+    }
+
+
+
 }
 
 
