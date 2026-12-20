@@ -167,7 +167,7 @@ void crearTablas(unique_ptr<sql::Statement> &stmt){
 
 
 
-    //Crear tabla historial_operaciones si no existe
+    //Crear tabla Circuits si no existe
     unique_ptr<sql::ResultSet> resultado2(stmt->executeQuery(
         "SELECT TABLE_NAME "
         "FROM information_schema.TABLES "
@@ -195,6 +195,32 @@ void crearTablas(unique_ptr<sql::Statement> &stmt){
         cout << "-- Tabla circuits creada correctamente" << endl;
     }
 
+    //Crear tabla bloch si no existe
+    unique_ptr<sql::ResultSet> resultado3(stmt->executeQuery(
+        "SELECT TABLE_NAME "
+        "FROM information_schema.TABLES "
+        "WHERE TABLE_SCHEMA = 'QUANTUM_EXPLORER'"
+        "AND TABLE_NAME = 'bloch'"
+    ));
+
+    bool existia3 = resultado3->next();
+    resultado3.reset();
+
+    //Crear bd si no existe
+    stmt ->execute(
+        "CREATE TABLE IF NOT EXISTS bloch( "
+        "id_bloch INT PRIMARY KEY AUTO_INCREMENT NOT NULL, "
+        "id_user INT NOT NULL, "
+        "theta float, "
+        "phi float, "
+        "bloch_date DATETIME DEFAULT CURRENT_TIMESTAMP)"
+    );
+
+    if(existia3){
+        cout << "-- Tabla bloch si existia" << endl;
+    }else{
+        cout << "-- Tabla bloch creada correctamente" << endl;
+    }
 
 
 }
