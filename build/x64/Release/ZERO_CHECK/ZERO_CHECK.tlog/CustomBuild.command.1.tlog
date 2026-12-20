@@ -1,0 +1,10 @@
+^C:\USERS\DANPU\DOWNLOADS\QUANTUM-HILBERT-EXPLORER-1\BUILD\CMAKEFILES\4940BC80B2F3ACD4F1EEA4121D4C06B0\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/danpu/Downloads/Quantum-Hilbert-Explorer-1 -BC:/Users/danpu/Downloads/Quantum-Hilbert-Explorer-1/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/danpu/Downloads/Quantum-Hilbert-Explorer-1/build/MySQLConnectorTest.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

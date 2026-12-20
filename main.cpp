@@ -8,17 +8,17 @@
 #include <mysql/jdbc.h>
 
 
-// Paracontarseña y consola
+// Para contarseña y consola
 #include <conio.h>
 #include <windows.h>
 
 
-#include "User.h"
+#include "Archivos_h/User.h"
 #include "Menus.h"
 #include "Circuito.h"
 
 using namespace std;
-string pedirContraseña();
+string pedirContrasenia();
 
 
 
@@ -26,13 +26,37 @@ int main(){
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 
+    try{
+        cout << "1.- Iniciando..." << endl;
+        string cont = pedirContrasenia();
+        cout << "2.- Obteniendo driver..." << endl;
+        sql::mysql::MySQL_Driver* driver = sql::mysql::get_mysql_driver_instance();
+        cout << "3.- Conectando..." << endl;
+        unique_ptr<sql::Connection> con(driver->connect(
+            "tcp://127.0.0.1:3306",
+            "root",
+            cont // password
+        ));
+
+        cout << "4.- Conexión exitosa." << endl;
+
+        unique_ptr<sql::Statement> stmt(con->createStatement());
+
+    }catch(const sql::SQLException& e){
+        cerr << "ERROR SQL: " << e.what() << endl;
+    }
+    catch(const exception& e){
+        cerr << "ERROR: " << e.what() << endl;
+    }
+    cin.get();
+
     system("cls");
     menu_inicioo();
     return 0;
 }
 
-//Hacer que la contraseña se vea con asteriscos ***
-string pedirContraseña(){
+//Hacer que la contraseña se vea con asteriscos
+string pedirContrasenia(){
     string password;
     char tecla;
 
@@ -54,7 +78,7 @@ string pedirContraseña(){
             _getch();
         }
         else {
-            password += tecla;
+            password = password + tecla;
             cout << '*';
         }
     }
@@ -63,3 +87,10 @@ string pedirContraseña(){
     return password;
 }
 // librery funtion:  ctl + shift + p
+
+
+//In terminal: 
+// & "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -S . -B build -G "Visual Studio 17 2022" -A x64 -T v142
+
+//Then:
+//& "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" --build build --config Release

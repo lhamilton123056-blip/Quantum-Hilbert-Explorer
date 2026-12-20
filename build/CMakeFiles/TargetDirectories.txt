@@ -1,0 +1,3 @@
+C:/Users/danpu/Downloads/Quantum-Hilbert-Explorer-1/build/CMakeFiles/MySQLConnectorTest.dir
+C:/Users/danpu/Downloads/Quantum-Hilbert-Explorer-1/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/danpu/Downloads/Quantum-Hilbert-Explorer-1/build/CMakeFiles/ZERO_CHECK.dir

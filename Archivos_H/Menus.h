@@ -7,19 +7,19 @@ using namespace std;
 
 
 
-std::string menu_inicio[9][60];
-std::string menu_procesos[19][94];
-std::string editar_usuariou[13][60];
-std::string menu_admin[11][60];
-std::string menu_princ_cir[13][100];
+// std::string menu_inicio[9][60];
+// std::string menu_procesos[19][94];
+// std::string editar_usuariou[13][60];
+// std::string menu_admin[11][60];
+// std::string menu_princ_cir[13][100];
 
-//Menu circuitos cuánticos
-std::string com_1qu[8][60];
-std::string com_2qu[8][60];
-std::string com_3qu[8][60];
+// //Menu circuitos cuánticos
+// std::string com_1qu[8][60];
+// std::string com_2qu[8][60];
+// std::string com_3qu[8][60];
 
-//Menu esfera de Bloch
-std::string menu_esfera_bloch[16][60];
+// //Menu esfera de Bloch
+// std::string menu_esfera_bloch[16][60];
 
 
 //FUNCIONES DE MENUS
@@ -189,10 +189,10 @@ void menu_inicioo(){
         }while(op!= "1" && op!="2" && op!="3");
 
         if(op == "1"){
-            iniciar_sesion();
+            // iniciar_sesion();
             op = " ";
         }else if(op == "2"){
-            crear_cuenta();
+            // crear_cuenta();
             op = " ";
         }else{
             cout << endl <<  "Hasta luego!!! :D";

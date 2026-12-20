@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\danpu\Downloads\Quantum-Hilbert-Explorer-1\build\CMakeFiles\4940bc80b2f3acd4f1eea4121d4c06b0\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{2D0CED43-A54E-3822-856B-F66D5DD8FD34}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

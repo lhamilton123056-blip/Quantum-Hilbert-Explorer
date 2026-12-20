@@ -23,11 +23,11 @@ struct historial_registro{
 
 //INICIO (CREAR CUENTA, INICIAR SESION)
 void iniciar_sesion();
-void crear_cuenta();
-void editar_usuario(int id);
-void editar_menu(int id);
-void borrar_usuario(int id);
-void ver_historial(int id);
+// void crear_cuenta();
+// void editar_usuario(int id);
+// void editar_menu(int id);
+// void borrar_usuario(int id);
+// void ver_historial(int id);
 
 
 //Inicio de sesión
@@ -81,10 +81,10 @@ void iniciar_sesion(){
                 getline(archivo2, idd);
 
                 int id = stoi(idd);
-                menu_procesoss(id);
+                // menu_procesoss(id);
                 archivo2.close();
             }else{
-                menu_adminn();
+                // menu_adminn();
             }
         }else{
             intentos++;
@@ -104,5 +104,8 @@ void iniciar_sesion(){
     
     }while(intentos !=3);
 }
+// void crear_cuenta(){
+//     cout << "HI ;)";
+// }
 
 #endif

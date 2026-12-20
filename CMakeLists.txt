@@ -19,3 +19,8 @@ add_custom_command(TARGET MySQLConnectorTest POST_BUILD
     "C:/Program Files/MySQL/MySQL Connector C++ 26.10/lib64"
     "$<TARGET_FILE_DIR:MySQLConnectorTest>"
 )
+
+target_include_directories(MySQLConnectorTest
+    PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/Archivos_H"
+)
