@@ -120,9 +120,13 @@ void crearTablas(unique_ptr<sql::Statement> &stmt){
 
     //Crear bd si no existe
     stmt ->execute(
-        "CREATE TABLE IF NOT EXISTS user(id INT PRIMARY KEY AUTO_INCREMENT NOT NULL, "
-        " name_u VARCHAR(50) NOT NULL, age INT NOT NULL, operations INT NOT NULL, "
-        "email VARCHAR(30) NOT NULL, passwordd VARCHAR(20) NOT NULL, "
+        "CREATE TABLE IF NOT EXISTS user( "
+        "id INT PRIMARY KEY AUTO_INCREMENT NOT NULL, "
+        "name_u VARCHAR(50) NOT NULL,"
+        "age INT NOT NULL, "
+        "operations INT NOT NULL, "
+        "email VARCHAR(30) NOT NULL, "
+        "passwordd VARCHAR(20) NOT NULL, "
         "registration_date DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL, "
         "rol VARCHAR(20) NOT NULL)"
     );
@@ -131,6 +135,33 @@ void crearTablas(unique_ptr<sql::Statement> &stmt){
         cout << "-- Tabla user si existia" << endl;
     }else{
         cout << "-- Tabla user creada correctamente" << endl;
+    }
+
+    //Crear tabla historial_operaciones si no existe
+    unique_ptr<sql::ResultSet> resultado1(stmt->executeQuery(
+        "SELECT TABLE_NAME "
+        "FROM information_schema.TABLES "
+        "WHERE TABLE_SCHEMA = 'QUANTUM_EXPLORER'"
+        "AND TABLE_NAME = 'operations_history'"
+    ));
+
+    bool existia1 = resultado1->next();
+    resultado1.reset();
+
+    //Crear bd si no existe
+    stmt ->execute(
+        "CREATE TABLE IF NOT EXISTS operations_history( "
+        "id_op INT PRIMARY KEY AUTO_INCREMENT NOT NULL, "
+        "id_user INT NOT NULL, "
+        "kinf_of_operation VARCHAR(30) NOT NULL, "
+        "operation_date DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL, "
+        "description VARCHAR(300) NOT NULL)"
+    );
+
+    if(existia1){
+        cout << "-- Tabla operations_history si existia" << endl;
+    }else{
+        cout << "-- Tabla operations_history creada correctamente" << endl;
     }
 
 
