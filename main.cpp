@@ -20,6 +20,7 @@
 using namespace std;
 string pedirContrasenia();
 void conectarServidor();
+void crearTablas(unique_ptr<sql::Statement> &stmt);
 
 int main(){
     SetConsoleCP(CP_UTF8);
@@ -71,14 +72,18 @@ void conectarServidor(){
             cout << "5.- Base de satos creada correctamente" << endl;
         }
 
-        //seleccionar la bd
-        stmt->execute("USE QUANTUM_EXPLORER");
+
+        crearTablas(stmt);
+
+        // if(exito){
+        //     cout << "6.- Tablas creadas correctamente" << endl;
+        // }else{
+        //     cout << "6.- Error en la creacion de tablas" << endl;
+        // }
 
         cout << endl << "Presione la tecla espacio para continuar";
         cin.get();
         menu_inicioo();
-
-
 
     }catch(const sql::SQLException& e){
         cerr << "ERROR SQL: " << e.what() << endl;
@@ -96,6 +101,40 @@ void conectarServidor(){
 
 }
 
+void crearTablas(unique_ptr<sql::Statement> &stmt){
+    //seleccionar la bd
+    stmt->execute("USE QUANTUM_EXPLORER");
+
+
+
+    //Verificar que la tabla user existe y sino, crearla
+    unique_ptr<sql::ResultSet> resultado(stmt->executeQuery(
+        "SELECT TABLE_NAME "
+        "FROM information_schema.TABLES "
+        "WHERE TABLE_SCHEMA = 'QUANTUM_EXPLORER'"
+        "AND TABLE_NAME = 'user'"
+    ));
+
+    bool existia = resultado->next();
+    resultado.reset();
+
+    //Crear bd si no existe
+    stmt ->execute(
+        "CREATE TABLE IF NOT EXISTS user(id INT PRIMARY KEY AUTO_INCREMENT NOT NULL, "
+        " name_u VARCHAR(50) NOT NULL, age INT NOT NULL, operations INT NOT NULL, "
+        "email VARCHAR(30) NOT NULL, passwordd VARCHAR(20) NOT NULL, "
+        "registration_date DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL, "
+        "rol VARCHAR(20) NOT NULL)"
+    );
+
+    if(existia){
+        cout << "-- Tabla user si existia" << endl;
+    }else{
+        cout << "-- Tabla user creada correctamente" << endl;
+    }
+
+
+}
 
 
 //Hacer que la contraseña se vea con asteriscos
