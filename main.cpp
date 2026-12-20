@@ -12,7 +12,7 @@
 
 int main(){
     system("cls");
-    
+    menu_inicioo();
     return 0;
 }
 

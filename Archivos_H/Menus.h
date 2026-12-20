@@ -1,36 +1,39 @@
 #ifndef Menus
 #define Menus
 #include <string>
+#include <iostream>
+#include <User.h>
+using namespace std;
 
-class Menus{
-    private:
-        std::string menu_inicio[9][60];
-        std::string menu_procesos[19][94];
-        std::string editar_usuariou[13][60];
-        std::string menu_admin[11][60];
-        std::string menu_princ_cir[13][100];
 
-        //Menu circuitos cuánticos
-        std::string com_1qu[8][60];
-        std::string com_2qu[8][60];
-        std::string com_3qu[8][60];
-        
-        //Menu esfera de Bloch
-        std::string menu_esfera_bloch[16][60];
 
-    public:
-        //FUNCIONES DE MENUS
-        void menu_inicioo();
-        void menu_procesoss(int id);
-        void menu_adminn();
-        void menu_esfera_blochh();
-        void menu_editar_us();  
+std::string menu_inicio[9][60];
+std::string menu_procesos[19][94];
+std::string editar_usuariou[13][60];
+std::string menu_admin[11][60];
+std::string menu_princ_cir[13][100];
 
-        void menu_circuitos_cuanticoss();
-        void mostrar_menu_q_1(); //com_1qu
-        void mostrar_menu_q_2(); //com_2qu
-        void mostrar_menu_q_3(); //com_3qu
-};
+//Menu circuitos cuánticos
+std::string com_1qu[8][60];
+std::string com_2qu[8][60];
+std::string com_3qu[8][60];
+
+//Menu esfera de Bloch
+std::string menu_esfera_bloch[16][60];
+
+
+//FUNCIONES DE MENUS
+void menu_inicioo();
+void menu_procesoss(int id);
+void menu_adminn();
+void menu_esfera_blochh();
+void menu_editar_us();  
+
+void menu_circuitos_cuanticoss();
+void mostrar_menu_q_1(); //com_1qu
+void mostrar_menu_q_2(); //com_2qu
+void mostrar_menu_q_3(); //com_3qu
+
 //  MENU INICIO
 std::string menu_inicio[9][60] = {
     {"+----------------------------------------------------------+"},
@@ -163,4 +166,40 @@ std::string menu_esfera_bloch[16][60] = {
     {"|  Salir                                                6  |"},
     {"+----------------------------------------------------------+"}
 };
+
+void menu_inicioo(){
+    std::string espacio;
+    std::string op;
+    do{
+        op = " ";
+        do{
+            system("cls");
+            for(int i = 0; i<9; i++){
+                for(int j = 0; j<60; j++){
+                    cout << menu_inicio[i][j];;
+                }
+                cout << endl;
+            }
+            cout << "Ingrese una opcion: " << endl;
+            cin >> op;
+            if(op!= "1" && op!="2" && op!="3"){
+                cout << "Opcion no valida, intente otra vez (inrgese cualquier letra y enter)";
+                cin >> espacio;
+            }
+        }while(op!= "1" && op!="2" && op!="3");
+
+        if(op == "1"){
+            iniciar_sesion();
+            op = " ";
+        }else if(op == "2"){
+            crear_cuenta();
+            op = " ";
+        }else{
+            cout << endl <<  "Hasta luego!!! :D";
+            exit(EXIT_FAILURE);// sale del programa automáticamente
+        }
+    }while(op != "3");
+    
+}
+
 #endif
