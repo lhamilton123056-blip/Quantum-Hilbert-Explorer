@@ -2,7 +2,7 @@
 #define Menus
 #include <string>
 #include <iostream>
-#include <User.h>
+#include "Archivos_H/User.h"
 #include "DATABASE.h"
 using namespace std;
 
@@ -34,6 +34,9 @@ void menu_circuitos_cuanticoss();
 void mostrar_menu_q_1(); //com_1qu
 void mostrar_menu_q_2(); //com_2qu
 void mostrar_menu_q_3(); //com_3qu
+
+void iniciar_sesion(string cont);
+void crear_cuenta(string cont);
 
 //  MENU INICIO
 std::string menu_inicio[9][60] = {
@@ -193,7 +196,7 @@ void menu_inicioo(string cont){
             iniciar_sesion(cont);
             op = " ";
         }else if(op == "2"){
-            // crear_cuenta();
+            crear_cuenta(cont);
             op = " ";
         }else{
             cout << endl <<  "Hasta luego!!! :D";
@@ -203,4 +206,59 @@ void menu_inicioo(string cont){
     
 }
 
+
+//MENU DE USUARIO
+void menu_procesoss(int id){ //recibe id para hacer procesos con este id
+    int op;
+    string espacio;
+    do{
+        do{
+            system("cls");
+            cout << endl << "ID:" << id << endl;
+            for(int i =0; i<19; i++){
+                for(int j = 0; j<94; j++){
+                    cout << menu_procesos[i][j];
+                }
+                cout << endl;
+            }
+            cout << endl << "Ingrese opcion: ";
+            cin >> op;
+
+            if(op <1 || op > 11){
+                cout << endl << "ERROR: su opcion no es valida, intnte de nuevo (presione cualquier letra y enter): ";
+                cin >> espacio;
+            }  
+        } while (op <1 || op > 11);
+        switch(op){
+            case 1://circuitos
+                // circuitos(id);
+                break;
+            case 2://esfera de bloch
+                // esfera_de_bloch(id);
+                break;
+            case 3://estados de polarizacion
+                break;
+            case 4://autovalores y autovectores (eigencalulos)
+                break;
+            case 5://gram schmidt
+                break;
+            case 6://descomposicion espectral
+                break;
+            case 7://productos tensoriales
+                break;
+            case 8://editar usuario
+                // editar_usuario(id);
+                break;
+            case 9://borrar usuario
+                // borrar_usuario(id);
+                break;
+            case 10://ver historial de operaciones
+                // ver_historial(id);
+                break;            
+            case 11://salir
+                menu_inicioo(cont);
+                break;            
+        }
+    } while (op != 11);
+}
 #endif

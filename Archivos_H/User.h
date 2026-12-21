@@ -23,7 +23,7 @@ struct historial_registro{
 
 //INICIO (CREAR CUENTA, INICIAR SESION)
 void iniciar_sesion(string cont);
-// void crear_cuenta();
+void crear_cuenta(string cont);
 // void editar_usuario(int id);
 // void editar_menu(int id);
 // void borrar_usuario(int id);
@@ -62,9 +62,9 @@ void iniciar_sesion(string cont){
         }while(longcontra < 10);
 
 
-        std::string comando = "cmd /c \"\"C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe\" " 
-        "-u root -p'"+cont+"' -e\"SELECT rol, id FROM QUANTUM_EXPLORER.usuario WHERE nombre = '"+ ins[0].nombre +"' and "
-        " correo = '" + ins[0].correo + "' and contrasenia = '" + ins[0].contrasenia + "';\"\" > resultado.txt ";
+        std::string comando = "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" " 
+        " -u root -p'"+cont+"' -e\"SELECT rol, id FROM QUANTUM_EXPLORER.user WHERE name_u = '"+ ins[0].nombre +"' and "
+        " email = '" + ins[0].correo + "' and passwordd = '" + ins[0].contrasenia + "';\"\" > resultado.txt ";
     
         system(comando.c_str());
         archivo.open("resultado.txt", ios::in);
@@ -72,9 +72,15 @@ void iniciar_sesion(string cont){
 
         if(getline(archivo, rol)){
             if(rol != "USUARIO"){
-                string comando2 = "cmd /c \"\"C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe\" " //extraer id
-                    "-u root -N -s -p'"+cont+"' -e\"SELECT id FROM QUANTUM_EXPLORER.usuario WHERE nombre = '"+ ins[0].nombre +"' and "
-                    " correo = '" + ins[0].correo + "' and contrasenia = '" + ins[0].contrasenia + "';\"\" > resultado2.txt ";         
+                string comando2 =
+                    "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
+                    "-h 127.0.0.1 -P 3306 "
+                    "-u root -N -s -p" + cont +
+                    " -e \"SELECT id FROM QUANTUM_EXPLORER.user "
+                    "WHERE name_u = '" + ins[0].nombre +
+                    "' AND email = '" + ins[0].correo +
+                    "' AND passwordd = '" + ins[0].contrasenia +
+                    "';\" > resultado2.txt\"";       
             
                 system(comando2.c_str());
                 archivo2.open("resultado2.txt", ios::in);
@@ -105,8 +111,71 @@ void iniciar_sesion(string cont){
     
     }while(intentos !=3);
 }
-// void crear_cuenta(){
-//     cout << "HI ;)";
-// }
+
+
+//CREAR CUENTA
+void crear_cuenta(string cont){
+    system("cls");
+    usuario_str us[1];
+    int longcorreo, longcontra;
+    cout << "|                        CREA UNA CUENTA                       |" << endl << endl;
+    cin.ignore();
+    cout << "Ingrese su nombre: ";
+    getline(cin, us[0].nombre);
+    do{
+        cout << "Ingrese su edad: ";
+        cin >> us[0].edad;
+        if(us[0].edad < 2 || us[0].edad > 125)
+            cerr << "No se puede tener una edad menor a 2 o mayor a 125" << endl;
+    } while (us[0].edad < 2 || us[0].edad > 125); //literalmente 
+    do{
+        cin.ignore();
+        cout << "Ingrese su correo electronico: ";
+        getline(cin, us[0].correo);
+        longcorreo = us[0].correo.length();
+         if(longcorreo < 6)
+            cerr << "Error, minimo 7 caracteres" << endl;
+    } while (longcorreo < 6);
+    do{
+        cout << "Ingrese su contrasenia: ";
+        cin >> us[0].contrasenia;
+        longcontra = us[0].contrasenia.length();
+        if(longcontra < 10)
+            cerr << "La contrasenia debe tener al menos 10 caracteres" << endl;
+    } while (longcontra < 10);
+    us[0].rol = "USUARIO";
+    string datos = us[0].nombre + "','" + to_string(us[0].edad) + "','" + to_string(0) + "','"+ us[0].correo + "','"+us[0].contrasenia+ "','" +  us[0].rol;
+    string comando =
+        "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
+        "-h 127.0.0.1 -P 3306 "
+        "-u root -p" + cont +
+        " -e \"INSERT INTO QUANTUM_EXPLORER.user"
+        "(name_u, age, operations, email, passwordd, rol) "
+        "VALUES('" + datos + "');\" > nul 2>&1";
+    system(comando.c_str());
+    fstream archivo;
+
+
+    string comando2 =
+    "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
+    "-h 127.0.0.1 -P 3306"
+    " -u root -N -s -p" + cont +
+    " -e \"SELECT id FROM QUANTUM_EXPLORER.user "
+    "WHERE name_u = '" + us[0].nombre +
+    "' AND email = '" + us[0].correo +
+    "' AND passwordd = '" + us[0].contrasenia +
+    "';\" > resultado2.txt\"";
+
+
+
+    system(comando2.c_str());
+    archivo.open("resultado2.txt", ios::in);
+    string idd;
+    getline(archivo, idd);
+    int id = stoi(idd);
+    remove("resultado2.txt");
+
+    menu_procesoss(id);
+}
 
 #endif
