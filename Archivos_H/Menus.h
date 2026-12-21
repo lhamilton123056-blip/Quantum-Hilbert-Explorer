@@ -24,7 +24,7 @@ using namespace std;
 
 
 //FUNCIONES DE MENUS
-void menu_inicioo(unique_ptr<sql::Statement> &stmt);
+void menu_inicioo(string cont);
 void menu_procesoss(int id);
 void menu_adminn();
 void menu_esfera_blochh();
@@ -168,7 +168,7 @@ std::string menu_esfera_bloch[16][60] = {
     {"+----------------------------------------------------------+"}
 };
 
-void menu_inicioo(unique_ptr<sql::Statement> &stmt){
+void menu_inicioo(string cont){
     std::string espacio;
     std::string op;
     do{
@@ -190,7 +190,7 @@ void menu_inicioo(unique_ptr<sql::Statement> &stmt){
         }while(op!= "1" && op!="2" && op!="3");
 
         if(op == "1"){
-            iniciar_sesion(stmt);
+            iniciar_sesion(cont);
             op = " ";
         }else if(op == "2"){
             // crear_cuenta();

@@ -24,7 +24,7 @@ int main(){
     SetConsoleOutputCP(CP_UTF8);
     bool conect = conectarServidor();
     if(conect){
-        menu_inicioo();
+        menu_inicioo(cont);
     }else{
         cout << endl << "Error con algo :/";
     }

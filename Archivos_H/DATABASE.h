@@ -18,12 +18,12 @@ bool conectarServidor();
 void crearTablas(unique_ptr<sql::Statement> &stmt);
 
 
-
+string cont;
 //Funcion que se conecta con la bd
 bool conectarServidor(){
     try{
         cout << "1.- Iniciando..." << endl;
-        string cont = pedirContrasenia();
+        cont = pedirContrasenia();
         cout << "2.- Obteniendo driver..." << endl;
         sql::mysql::MySQL_Driver* driver = sql::mysql::get_mysql_driver_instance();
         cout << "3.- Conectando..." << endl;
