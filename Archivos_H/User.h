@@ -62,16 +62,23 @@ void iniciar_sesion(string cont){
         }while(longcontra < 10);
 
 
-        std::string comando = "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" " 
-        " -u root -p'"+cont+"' -e\"SELECT rol, id FROM QUANTUM_EXPLORER.user WHERE name_u = '"+ ins[0].nombre +"' and "
-        " email = '" + ins[0].correo + "' and passwordd = '" + ins[0].contrasenia + "';\"\" > resultado.txt ";
+        string comando =
+            "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
+            "-h 127.0.0.1 -P 3306 "
+            "-u root -p" + cont +
+            " -N -s "
+            "-e \"SELECT rol FROM QUANTUM_EXPLORER.user "
+            "WHERE name_u = '" + ins[0].nombre +
+            "' AND email = '" + ins[0].correo +
+            "' AND passwordd = '" + ins[0].contrasenia +
+            "';\" > resultado.txt\"";
     
         system(comando.c_str());
         archivo.open("resultado.txt", ios::in);
         std::string rol;
 
         if(getline(archivo, rol)){
-            if(rol != "USUARIO"){
+            if(rol == "USUARIO"){
                 string comando2 =
                     "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
                     "-h 127.0.0.1 -P 3306 "
@@ -88,13 +95,22 @@ void iniciar_sesion(string cont){
                 getline(archivo2, idd);
 
                 int id = stoi(idd);
-                // menu_procesoss(id);
                 archivo2.close();
+                remove("resultado2.txt");
+
+                archivo.close();
+                remove("resultado.txt");
+                menu_procesoss(id);
+
             }else{
-                // menu_adminn();
+                archivo.close();
+                remove("resultado.txt");
+                //menu_adminn();
             }
         }else{
             intentos++;
+            archivo.close();
+            remove("resultado.txt");
             cout << endl << "No se pudo iniciar sesion, intentos permitidos -> 3, inserte cualquier letra para continuar: ";
             cin >> lo_que_seaxd;        
         }
@@ -102,12 +118,13 @@ void iniciar_sesion(string cont){
         if(intentos == 3){
             cout << "Numero de intentos limitado, presione cualquier letra para conituar: ";
             cin >> lo_que_seaxd;
+            archivo.close();
+            remove("resultado.txt");
             menu_inicioo(cont);            
         }
 
-        archivo.close();
-        remove("resultado.txt");
-        remove("resultado2.txt");
+
+        
     
     }while(intentos !=3);
 }
