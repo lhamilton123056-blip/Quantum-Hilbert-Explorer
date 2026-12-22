@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="README_img_and_vid/PORTADA_Q.gif"
+       alt="QUANTUM-HILBERT"
+       width="100%">
+</p>
+
 About the Project
 
 Quantum Hilbert Explorer is a C++ application focused on exploring quantum computing concepts and quantum circuits. The project aims to provide an environment for understanding and working with quantum computing through a structured application, combining programming, circuit-related components, and database integration.
