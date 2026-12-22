@@ -24,8 +24,8 @@ struct historial_registro{
 //INICIO (CREAR CUENTA, INICIAR SESION)
 void iniciar_sesion(string cont);
 void crear_cuenta(string cont);
-// void editar_usuario(int id);
-// void editar_menu(int id);
+void editar_usuario(int id, string cont);
+void editar_menu(int id, string cont);
 // void borrar_usuario(int id);
 // void ver_historial(int id);
 
@@ -194,5 +194,61 @@ void crear_cuenta(string cont){
 
     menu_procesoss(id);
 }
+void editar_usuario(int id, string cont){
+    fstream arch;
+    string contrasenia;
+    int intentos = 0;
+    string linea, lo_que_sea;
+    do{
+        system("cls");
+        cout << "|              EDITAR USUARIO       intentos: "<< intentos << "           |" << endl;
+        cout << "Ingrese contrasenia: ";
+        cin >> contrasenia;
 
+/*
+    string comando2 =
+    "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
+    "-h 127.0.0.1 -P 3306"
+    " -u root -N -s -p" + cont +
+    " -e \"SELECT id FROM QUANTUM_EXPLORER.user "
+    "WHERE name_u = '" + us[0].nombre +
+    "' AND email = '" + us[0].correo +
+    "' AND passwordd = '" + us[0].contrasenia +
+    "';\" > resultado2.txt\"";
+*/
+        string comando = 
+        "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" " 
+        "-h 127.0.0.1 -P 3306 "
+        " -u root -N -s -p" + cont + 
+        " -e \"SELECT passwordd FROM QUANTUM_EXPLORER.user "
+        "WHERE passwordd = '"+ contrasenia +"';\"\" > verificacion.txt";
+        system(comando.c_str());
+
+
+
+        arch.open("verificacion.txt", ios::in);
+        if(getline(arch, linea)){
+            editar_menu(id, cont);
+        }else{
+            intentos++;
+        }
+        arch.close();
+        if(intentos == 3){
+            cout << endl << "Ha alcanzado el limite de intentos ("<< intentos << "), inserte cualquier letra para continuar: ";
+            cin >> lo_que_sea;
+            menu_inicioo(cont);
+        }else{
+            cout << endl <<  "Intentos permitidos 3, usted tiene: " << intentos << ", inserte cualquier letra para continuar:"<< endl;
+            cin >> lo_que_sea;
+        }
+        remove("verificacion.txt");
+
+    } while (intentos !=3);
+    if(arch)
+        remove("verificacion.txt");
+}
+
+void editar_menu(int id, string cont){
+    cout << "HI";
+}
 #endif

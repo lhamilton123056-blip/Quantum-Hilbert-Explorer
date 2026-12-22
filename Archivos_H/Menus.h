@@ -37,6 +37,9 @@ void mostrar_menu_q_3(); //com_3qu
 
 void iniciar_sesion(string cont);
 void crear_cuenta(string cont);
+void editar_usuario(int id, string cont);
+void editar_menu(int id, string cont);
+
 
 //  MENU INICIO
 std::string menu_inicio[9][60] = {
@@ -247,7 +250,7 @@ void menu_procesoss(int id){ //recibe id para hacer procesos con este id
             case 7://productos tensoriales
                 break;
             case 8://editar usuario
-                // editar_usuario(id);
+                editar_usuario(id, cont);
                 break;
             case 9://borrar usuario
                 // borrar_usuario(id);
