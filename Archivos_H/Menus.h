@@ -39,6 +39,7 @@ void iniciar_sesion(string cont);
 void crear_cuenta(string cont);
 void editar_usuario(int id, string cont);
 void editar_menu(int id, string cont);
+void borrar_usuario(int id, string cont);
 
 
 //  MENU INICIO
@@ -253,7 +254,7 @@ void menu_procesoss(int id){ //recibe id para hacer procesos con este id
                 editar_usuario(id, cont);
                 break;
             case 9://borrar usuario
-                // borrar_usuario(id);
+                borrar_usuario(id, cont);
                 break;
             case 10://ver historial de operaciones
                 // ver_historial(id);
