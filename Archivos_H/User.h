@@ -3,6 +3,8 @@
 #include <string>
 #include <fstream>
 #include <Menus.h>
+#include <limits>
+
 struct usuario_str{
         std::string nombre;
         int edad;
@@ -205,17 +207,6 @@ void editar_usuario(int id, string cont){
         cout << "Ingrese contrasenia: ";
         cin >> contrasenia;
 
-/*
-    string comando2 =
-    "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
-    "-h 127.0.0.1 -P 3306"
-    " -u root -N -s -p" + cont +
-    " -e \"SELECT id FROM QUANTUM_EXPLORER.user "
-    "WHERE name_u = '" + us[0].nombre +
-    "' AND email = '" + us[0].correo +
-    "' AND passwordd = '" + us[0].contrasenia +
-    "';\" > resultado2.txt\"";
-*/
         string comando = 
         "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" " 
         "-h 127.0.0.1 -P 3306 "
@@ -249,6 +240,107 @@ void editar_usuario(int id, string cont){
 }
 
 void editar_menu(int id, string cont){
-    cout << "HI";
+    string op; //por si el usuario ingresa texto >:c
+    string espacio;
+    int  longcorreo, longcontra;
+    char resp;
+    usuario_str editar[1];
+    
+    //los do whiles son para validaciones para los campos que se editaran
+    do{
+        system("cls");
+        do{
+            system("cls");
+            menu_editar_us();
+            cout << "Ingrese una opcion: ";
+            cin >> op;
+            if(op != "1" && op != "2" && op != "3" && op != "4" && op != "5"){
+                cout << endl << "Opcion invalida, presiones cualquier tecla y enter para volver a intentar: ";
+                cin >> espacio;
+            }
+        } while (op != "1" && op != "2" && op != "3" && op != "4" && op != "5");
+
+        if(op == "1"){
+            std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            cout << "Ingrese su nombre nuevo: ";
+            getline(cin, editar[0].nombre);
+            // cin >> editar[0].nombre;
+
+
+/*
+    string comando2 =
+    "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
+    "-h 127.0.0.1 -P 3306"
+    " -u root -N -s -p" + cont +
+    " -e \"SELECT id FROM QUANTUM_EXPLORER.user "
+    "WHERE name_u = '" + us[0].nombre +
+    "' AND email = '" + us[0].correo +
+    "' AND passwordd = '" + us[0].contrasenia +
+    "';\" > resultado2.txt\"";
+*/
+            string comando = 
+            "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" "
+            "-h 127.0.0.1 -P 3306"
+            " -u root -N -s -p" + cont +
+            " -e \"UPDATE QUANTUM_EXPLORER.user SET " 
+            " name_u = '"+ editar[0].nombre +"'WHERE id = '"+ to_string(id)+"';\"\"";
+            system(comando.c_str());
+          //  UPDATE proyecto_cuantico.usuario SET nombre = 'hola' WHERE  id = 7  ; -- SE HACE CON ID, NO CON NOMBRE
+        }else if(op == "2"){
+            do{
+                cout << "Ingrese su edad editada: ";
+                cin >> editar[0].edad;
+                if(editar[0].edad < 2 || editar[0].edad > 125)
+                    cerr << "No se puede tener una edad menor a 2 o mayor a 125" << endl;
+            } while (editar[0].edad < 2 || editar[0].edad > 125); 
+
+            string comando = 
+            "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" " 
+            "-h 127.0.0.1 -P 3306 "
+            " -u root -N -s -p" + cont + 
+            " -e \"UPDATE QUANTUM_EXPLORER.user SET " 
+            " age = '"+ to_string(editar[0].edad) +"'  WHERE id ='"+ to_string(id) +"'; \"\"";
+            system(comando.c_str());
+        }else if(op == "3"){
+            do{
+                std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                cout << "Ingrese su correo electronico: ";
+                cin >> editar[0].correo;
+                longcorreo = editar[0].correo.length();
+                if(longcorreo < 6)
+                    cerr << "Error, minimo 7 caracteres" << endl;
+            } while (longcorreo < 6);
+
+            string comando = 
+            "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" " 
+            "-h 127.0.0.1 -P 3306 "
+            " -u root -N -s -p" + cont + 
+            " -e\"UPDATE QUANTUM_EXPLORER.user SET " 
+            " email = '"+ editar[0].correo +"' WHERE id = '"+ to_string(id) +"';\"\"";
+            system(comando.c_str());
+        }else if(op == "4"){
+            do{
+                cout << "Ingrese su contrasenia: ";
+                cin >> editar[0].contrasenia;
+                longcontra = editar[0].contrasenia.length();
+                if(longcontra < 10)
+                    cerr << "La contrasenia debe tener al menos 10 caracteres" << endl;
+            } while (longcontra < 10);
+
+            string comando = "cmd /c \"\"C:\\xampp\\mysql\\bin\\mysql.exe\" " 
+            " -h 127.0.0.1 -P 3306 "
+            " -u root -N -s -p" + cont + 
+            " -e\"UPDATE QUANTUM_EXPLORER.user SET " 
+            " passwordd = '"+ editar[0].contrasenia +"' WHERE id = '"+ to_string(id) +"';\"\"";
+            system(comando.c_str());
+        }else{//op = 5 (salir)
+            menu_procesoss(id);
+            resp = 'n';
+        }
+        system("cls");
+        cout << endl << "¿Desea editar otra vez? S(si)/n(no): ";
+        cin >> resp;
+    } while (resp == 'S' || resp == 's');
+    menu_procesoss(id);
 }
 #endif

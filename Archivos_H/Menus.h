@@ -264,4 +264,14 @@ void menu_procesoss(int id){ //recibe id para hacer procesos con este id
         }
     } while (op != 11);
 }
+
+// IMPRIMIR MENUS
+void menu_editar_us(){
+    for(int i =0; i<13; i++){
+        for(int j = 0; j<60; j++){
+            cout << editar_usuariou[i][j];
+        }
+        cout << endl;
+    }
+};
 #endif
