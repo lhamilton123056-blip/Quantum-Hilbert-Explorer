@@ -34,9 +34,32 @@ void esfera_de_bloch(int id, string cont){
         }while(op != "1" && op != "2" && op != "3" && op != "4" && op != "5" && op != "6");
 
             if(op == "1"){
-                cout << endl << "1";
+                system("cls");
+                cout << endl << "Ingrese el angulo theta: ";
+                cin >> theta;
             }else if(op == "2"){
-                cout << endl << "2";
+                string r;
+                string xd;
+                do{
+                    system("cls");
+                    cin.ignore();
+                    cout << endl << "¿Desea que el angulo se divida por PI? s(Si)/n(No): ";
+                    cin >> r;
+                    if(r != "s" && r != "S" && r != "n" && r != "N"){
+                        cout << endl << "Opcion invalida, ingrese cualquier letra y presione enter: ";
+                        cin >> xd;
+                    }
+                }while(r != "s" && r != "S" && r != "n" && r != "N");
+                    if(r == "s" || r == "S"){
+                        strcpy(p,"Si");
+                        cout << endl << "Ingrese el angulo  para PI/angulo ";
+                        cin >> angulo;
+                    }else{
+                        string xd2;
+                        system("cls");
+                        cout << "Ingrese el angulo: ";
+                        cin >> angulo;
+                    }
 
             }else if(op == "3"){
                 cout << endl << "3";
