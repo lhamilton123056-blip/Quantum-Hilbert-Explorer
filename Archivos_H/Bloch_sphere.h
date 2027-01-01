@@ -83,9 +83,19 @@ void esfera_de_bloch(int id, string cont){
                 menu_procesoss(id);
                 break;
             }
-
+            string xd;
+            cin.ignore();
+            do{
+                cout << endl << "Seguir con esfera de bloch? s(si)/n(no): ";
+                cin >> resp;
+                if(resp != 's' && resp != 'S' && resp != 'n' && resp != 'N' ){
+                    cout << "Respuesta invalida, presione cualquier letra y enter para intentar de nuevo: ";
+                    cin >>  xd;
+                }
+            } while (resp != 's' && resp != 'S' && resp != 'n' && resp != 'N' );
 
     }while(resp == 's' || resp == 'S');
+    
     
 }
 
