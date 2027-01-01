@@ -76,7 +76,7 @@ void esfera_de_bloch(int id, string cont){
                 archivo.open("CQuaprosxdxd.txt", ios::out | ios::trunc);
                 archivo << 2 << endl << theta << endl << p << endl <<  angulo << endl << pdf << endl;
                 archivo.close();
-                system("python PROCESOS_CUANTICOS.py");
+                system("python output/PROCESOS_CUANTICOS.py");
                 // system("python output/PROCESOS_CUANTICOS.py");
                 hizo_op = true;
             }else{
