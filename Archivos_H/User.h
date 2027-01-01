@@ -192,7 +192,9 @@ void crear_cuenta(string cont){
     string idd;
     getline(archivo, idd);
     int id = stoi(idd);
+    archivo.close();
     remove("resultado2.txt");
+    
 
     menu_procesoss(id);
 }
