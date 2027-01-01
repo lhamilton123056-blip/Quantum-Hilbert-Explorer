@@ -4,6 +4,8 @@
 #include <iostream>
 #include "Archivos_H/User.h"
 #include "DATABASE.h"
+#include "Archivos_H/Bloch_Sphere.h"
+
 using namespace std;
 
 
@@ -40,6 +42,9 @@ void crear_cuenta(string cont);
 void editar_usuario(int id, string cont);
 void editar_menu(int id, string cont);
 void borrar_usuario(int id, string cont);
+
+//Bloch Sphere
+void esfera_de_bloch(int id, string cont);
 
 
 //  MENU INICIO
@@ -167,7 +172,7 @@ std::string menu_esfera_bloch[16][60] = {
     {"+----------------------------------------------------------+"},
     {"|  Mostrar valores de theta y PI                        3  |"},
     {"+----------------------------------------------------------+"},
-    {"|  ¿Generar pdf?                                       4  |"},
+    {"|  ¿Generar pdf?                                        4  |"},
     {"+----------------------------------------------------------+"},
     {"|  Confirmar y enviar                                   5  |"},
     {"+----------------------------------------------------------+"},
@@ -238,7 +243,7 @@ void menu_procesoss(int id){ //recibe id para hacer procesos con este id
                 // circuitos(id);
                 break;
             case 2://esfera de bloch
-                // esfera_de_bloch(id);
+                esfera_de_bloch(id, cont);
                 break;
             case 3://estados de polarizacion
                 break;
@@ -271,6 +276,16 @@ void menu_editar_us(){
     for(int i =0; i<13; i++){
         for(int j = 0; j<60; j++){
             cout << editar_usuariou[i][j];
+        }
+        cout << endl;
+    }
+};
+
+//Print bloch sphere menu
+void menu_esfera_blochh(){
+    for(int i =0; i<16; i++){
+        for(int j = 0; j<60; j++){
+            cout << menu_esfera_bloch[i][j];
         }
         cout << endl;
     }
