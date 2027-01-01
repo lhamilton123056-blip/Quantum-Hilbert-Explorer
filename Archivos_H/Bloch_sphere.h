@@ -5,7 +5,7 @@
 #include <Menus.h>
 #include <limits>
 
-
+void menu_procesoss(int id);
 void esfera_de_bloch(int id, string cont);
 void menu_esfera_blochh();
 
@@ -62,17 +62,26 @@ void esfera_de_bloch(int id, string cont){
                     }
 
             }else if(op == "3"){
-                cout << endl << "3";
-
+                system("cls");
+                cout << endl << "Valor de theta: " << theta;
+                if(strcmp(p, "Si") == 0 )
+                    cout << endl << "Valor de Pi/angulo: PI/" << angulo;
+                else
+                    cout << endl << "Valor de pi en angulo: " << angulo;
             }else if(op == "4"){
-                cout << endl << "4";
-
+                char valor[5] = "Si";
+                strcpy(pdf, valor);//copia el valor "si" a pdf 
+                cout << endl << "Listo para hacerse pdf";
             }else if(op == "5"){
-                cout << endl << "5";
-
+                archivo.open("CQuaprosxdxd.txt", ios::out | ios::trunc);
+                archivo << 2 << endl << theta << endl << p << endl <<  angulo << endl << pdf << endl;
+                archivo.close();
+                system("python PROCESOS_CUANTICOS.py");
+                // system("python output/PROCESOS_CUANTICOS.py");
+                hizo_op = true;
             }else{
-                cout << endl << "6";
-
+                menu_procesoss(id);
+                break;
             }
 
 
